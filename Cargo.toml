@@ -1,0 +1,16 @@
+[package]
+name = "phone-flipper"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+macroquad = "0.4"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "phone-flipper"
+path = "src/main.rs"
+test = false
+bench = false

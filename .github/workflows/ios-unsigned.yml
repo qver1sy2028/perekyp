@@ -1,0 +1,35 @@
+name: Build unsigned iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install iOS Rust target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          target: aarch64-apple-ios
+
+      - name: Build unsigned IPA
+        run: bash scripts/build-unsigned-ipa.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhoneFlipper-unsigned-IPA
+          path: dist/PhoneFlipper-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
